@@ -1,0 +1,9 @@
+ultralytics
+opencv-python
+streamlit
+firebase-admin
+numpy
+pandas
+matplotlib
+pillow
+scikit-learn
