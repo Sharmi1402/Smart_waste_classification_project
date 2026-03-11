@@ -1,28 +1,30 @@
 from ultralytics import YOLO
-import cv2
 
-# Load trained model
+# Load trained YOLO model
 model = YOLO("model/best.pt")
 
-# Test image
-image_path = "test_images/wastetoday.jpg"
+def detect_waste(image_path):
+    """
+    Detect waste type from an image using YOLO model
+    Returns list of detected labels
+    """
 
-# Run prediction
-results = model(image_path, conf=0.5)
+    results = model(image_path)
 
-# Show results
-for result in results:
-    boxes = result.boxes
-    for box in boxes:
-        cls = int(box.cls[0])
-        conf = float(box.conf[0])
-        label = model.names[cls]
+    detected_labels = []
 
-        print(f"Detected: {label} | Confidence: {conf:.2f}")
+    for result in results:
+        boxes = result.boxes
 
-# Display image with bounding boxes
-img = results[0].plot()
+        if boxes is not None:
+            for box in boxes:
+                cls = int(box.cls[0])
+                conf = float(box.conf[0])
+                label = model.names[cls]
 
-cv2.imshow("Waste Detection", img)
-cv2.waitKey(0)
-cv2.destroyAllWindows()
+                detected_labels.append({
+                    "label": label,
+                    "confidence": round(conf, 2)
+                })
+
+    return detected_labels
